@@ -3,6 +3,11 @@ import type { EventNode } from "@/types/calendar/events/event";
 
 export type TodoItem = TaskNode | EventNode;
 
+export type TodoCreateEventFormProps = {
+  disabled: boolean;
+  onCreated: (date: string) => void;
+};
+
 export type TodoDetailsDialogProps = {
   graph: Graph;
   item: TodoItem | null;

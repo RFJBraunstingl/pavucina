@@ -1,0 +1,65 @@
+.todo-create-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, 8rem) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 18px 22px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.todo-create-form label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.todo-create-form input,
+.todo-create-form button {
+  min-height: 42px;
+  border-radius: 9px;
+}
+
+.todo-create-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: #fbfcfb;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.todo-create-form button {
+  padding: 0 16px;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.todo-create-form button:hover:enabled { background: var(--green-dark); }
+.todo-create-form button:disabled { opacity: 0.55; cursor: default; }
+
+.todo-create-form p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+@media (max-width: 680px) {
+  .todo-create-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: 16px;
+  }
+
+  .todo-create-form label:first-child,
+  .todo-create-form button {
+    grid-column: 1 / -1;
+  }
+}

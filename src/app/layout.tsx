@@ -15,6 +15,7 @@ import "@/app/_styles/calendar/calendar-creation.css";
 import "@/app/_styles/calendar/external-calendar.css";
 import "@/app/_styles/calendar/schedule.css";
 import "@/app/_styles/todo/todo.css";
+import "@/app/_styles/todo/todo-create.css";
 import "@/app/_styles/todo/todo-dialog.css";
 import "@/app/_styles/preferences/preferences.css";
 import "@/app/_styles/inbox/inbox.css";

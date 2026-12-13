@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 
+import TodoCreateEventForm from "./todo-create-event-form";
 import TodoDetailsDialog from "./todo-details-dialog";
 import TodoHeader from "./todo-header";
 import TodoListItem from "./todo-list-item";
@@ -17,9 +18,11 @@ import {
   markNodeDone,
   reopenNode,
 } from "@/services/event/completion-service";
+import { todayIso } from "@/utils/shared/temporal/date";
 
 export default function TodoView() {
-  const { graph, setGraph, today, hydrated, syncError, retry } = useGraph();
+  const { graph, setGraph, hydrated, syncError, retry } = useGraph();
+  const [today, setToday] = useState(todayIso);
   const [detailsItemId, setDetailsItemId] = useState<string | null>(null);
   const days = useMemo(() => [today], [today]);
   const calendars = useExternalCalendars(days, undefined, false);
@@ -99,6 +102,7 @@ export default function TodoView() {
               : "No tasks or events are scheduled for today."}
           </p>
         )}
+        <TodoCreateEventForm disabled={!ready} onCreated={setToday} />
       </section>
       {graph && <TodoDetailsDialog
         graph={graph}
