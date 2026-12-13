@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 
+import EventCompletionButton from "@/app/_components/event/event-completion-button";
 import { isNodeDone } from "@/services/event/completion-service";
 import { getParentTaskNames } from "@/services/task/core/task-service";
 import { getTodoSchedule } from "@/services/todo/todo-service";
@@ -15,7 +16,7 @@ export default function TodoDetailsDialog({
   useEffect(() => {
     if (item && dialog.current && !dialog.current.open) {
       dialog.current.showModal();
-      dialog.current.querySelector("button")?.focus();
+      dialog.current.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus();
     }
     if (!item && dialog.current?.open) dialog.current.close();
   }, [item]);
@@ -95,6 +96,7 @@ export default function TodoDetailsDialog({
             )}
           </dl>
           <div className="dialog-actions">
+            {item.type === "event" && <EventCompletionButton eventId={item.id} />}
             <button type="submit" autoFocus>Close</button>
           </div>
         </form>

@@ -1,5 +1,5 @@
 // Run with the app and Chrome (--remote-debugging-port=9223) running:
-// node --experimental-strip-types scripts/calendar-creation-smoke.mjs [app URL] [Chrome URL]
+// node --import ./scripts/register-typescript.mjs scripts/calendar-creation-smoke.mjs [app URL] [Chrome URL]
 // API calls are mocked in a disposable context; no saved workspace is changed.
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
@@ -43,6 +43,7 @@ try {
   await ui.wait("Boolean(document.querySelector('.calendar-current-time'))");
   await ui.click(`[aria-label="Create all-day event on ${day}"]`);
   await ui.wait(opened);
+  assert.equal(await ui.evaluate("Boolean(document.querySelector('.event-dialog .completion-button'))"), false);
   assert.equal(await ui.evaluate("document.querySelector('[name=allDay]').checked"), true);
   assert.equal(await ui.evaluate("document.querySelector('[name=startTime]').disabled"), true);
   assert.equal(await ui.evaluate("document.querySelector('[name=endTime]').disabled"), true);

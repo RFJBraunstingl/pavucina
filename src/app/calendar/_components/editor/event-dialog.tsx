@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import EventDateTimeFields from "./event-date-time-fields";
 import ConfirmationDialog from "@/app/_components/common/confirmation-dialog";
+import EventCompletionButton from "@/app/_components/event/event-completion-button";
 import { EVENT_TEXT_LIMITS } from "@/utils/calendar/events/event";
 import type { EventDialogProps } from "@/types/calendar/events/event";
 
@@ -90,6 +91,7 @@ export default function EventDialog({
             />
           </label>
           {error && <p className="event-error" role="alert">{error}</p>}
+          {!draft.creating && <EventCompletionButton eventId={draft.id} />}
           <div className="dialog-actions">
             {!draft.creating && (
               <button

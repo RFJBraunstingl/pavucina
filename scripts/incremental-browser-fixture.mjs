@@ -24,6 +24,7 @@ export function incrementalFixture(graph) {
       if (path === "/api/auth/session") value = fixture.userId ? { user: { id: fixture.userId }, expires: "2099-01-01T00:00:00Z" } : null;
       if (path === "/api/account-links") value = { accounts: [], request: null };
       if (path === "/api/calendars") value = { available: {}, connections: fixture.userId ? fixture.connections : [], events: [] };
+      if (path === "/api/calendars/import") value = { revision: fixture.snapshot.revision, errors: [], syncedAt: new Date().toISOString() };
       if (path === "/api/preferences") {
         if (request.method !== "GET") {
           const before = fixture.preferences;

@@ -78,3 +78,5 @@ export type EventInspectorProps = {
   event: EventNode;
   onEdit: () => void;
 };
+
+export type EventCompletionButtonProps = { eventId: string };

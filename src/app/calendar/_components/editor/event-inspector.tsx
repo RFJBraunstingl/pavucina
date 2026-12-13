@@ -1,3 +1,4 @@
+import EventCompletionButton from "@/app/_components/event/event-completion-button";
 import { getEventDate } from "@/services/event/event-service";
 import { calendarSourceLabel } from "@/utils/calendar/events/external-calendar-source";
 import type { EventInspectorProps } from "@/types/calendar/events/event";
@@ -28,8 +29,9 @@ export default function EventInspector({ graph, event, onEdit }: EventInspectorP
         </a>
       )}
       {properties.externalOrigin
-        ? <p className="inspector-help">Imported events are read-only in Pavucina.</p>
+        ? <p className="inspector-help">Event details are managed in the source calendar.</p>
         : <button type="button" onClick={onEdit}>Edit event</button>}
+      <EventCompletionButton eventId={event.id} />
     </aside>
   );
 }
